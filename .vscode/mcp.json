@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "AgentServiceMCP": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--with",
+        "mcp[cli]",
+        "mcp",
+        "run",
+        "C:\\Users\\Utente\\Developer\\python\\llm-toolkit\\flutter_agent\\mcp_server\\mcp_server.py"
+      ],
+    }
+  }
+}

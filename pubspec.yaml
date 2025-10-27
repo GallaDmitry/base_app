@@ -1,0 +1,162 @@
+name: base_app
+description: A new Flutter project.
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  #LOCALIZATION
+  flutter_localizations:
+      sdk: flutter
+  intl: 0.20.2
+  intl_translation: 0.20.1
+
+  # Drift and friends
+  drift: 2.26.1
+  drift_dev: 2.26.0
+  path_provider: 2.1.5
+  path: 1.9.1
+  sqlite3_flutter_libs: 0.5.40
+  sqlite3: 2.9.3
+
+  flutter_svg: 2.2.1
+  flutter_riverpod: 2.6.1
+  riverpod_annotation: 2.6.1
+  go_router: 16.3.0
+  bcrypt: 1.1.3
+  dio: 5.9.0
+  share_plus: 12.0.1
+  package_info_plus: 9.0.0
+  url_launcher: 6.3.2
+  shimmer: 3.0.0
+  cached_network_image: 3.4.1
+  sembast: 3.8.5+1
+  flutter_secure_storage: 9.2.4
+  equatable: 2.0.7
+  image_picker: 1.2.0
+  flutter_native_splash: 2.4.7
+  flutter_progress_hud: 2.0.2
+
+  #FIREBASE
+  firebase_core: 4.2.0
+  firebase_analytics: 12.0.3
+  firebase_crashlytics: 5.0.3
+
+  mixpanel_flutter: 2.4.4
+
+  #ADS
+  #google_mobile_ads: ^3.0.0
+
+  #Sentry
+  sentry_flutter: 9.7.0
+
+  #AppReview
+  in_app_review: 2.0.11
+
+  cupertino_icons: 1.0.8
+
+dev_dependencies:
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  mocktail: 1.0.4
+  build_runner: 2.5.4
+  riverpod_generator: 2.6.3
+  riverpod_lint: 2.6.3
+  custom_lint: 0.7.0
+  flutter_lints: 6.0.0
+  flutter_launcher_icons: 0.14.4
+  flutter_flavorizr: 2.4.1
+
+flutter_launcher_icons:
+  ios: true
+  android: true
+  image_path_ios: "assets/icons/common/app-icon.png"
+  image_path_android: "assets/icons/android/app-icon.png"
+  adaptive_icon_background: "assets/icons/android/app-icon-background.png"
+  adaptive_icon_foreground: "assets/icons/android/app-icon-foreground.png"
+  remove_alpha_ios: true
+
+flutter_native_splash:
+  color: "#ffffff"
+  color_android: "#ffffff"
+  color_dark_android: "#121212"
+  color_ios: "#ffffff"
+  color_dark_ios: "#121212"
+  image: "assets/icons/android/app-icon-foreground.png"
+
+analyzer:
+  plugins:
+    - custom_lint
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+  assets:
+     - assets/icons/
+     - assets/images/
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Bold.ttf
+        - asset: assets/fonts/Roboto-Medium.ttf
+        - asset: assets/fonts/Roboto-Italic.ttf
+
+flutter_intl:
+  enabled: true
+
+flavorizr:
+  app:
+    android:
+      flavorDimensions: "flavor-type"
+
+  flavors:
+    dev:
+      app:
+        name: "BaseApp Dev"
+      android:
+        applicationId: "it.billyscontrino.base_app.dev"
+        icon: "assets/icons/dev/app-icon.png"
+        adaptiveIcon:
+          foreground: "assets/icons/dev/app-icon-foreground.png"
+          background: "assets/icons/android/app-icon-background.png"
+      ios:
+        bundleId: "it.billyscontrino.baseApp.dev"
+        icon: "assets/icons/dev/app-icon.png"
+
+    stg:
+      app:
+        name: "BaseApp Stg"
+      android:
+        applicationId: "it.billyscontrino.base_app.stg"
+        icon: "assets/icons/stg/app-icon.png"
+        adaptiveIcon:
+          foreground: "assets/icons/stg/app-icon-foreground.png"
+          background: "assets/icons/android/app-icon-background.png"
+      ios:
+        bundleId: "it.billyscontrino.baseApp.stg"
+        icon: "assets/icons/stg/app-icon.png"
+
+    prod:
+      app:
+        name: "BaseApp"
+      android:
+        applicationId: "it.billyscontrino.base_app"
+      icon: "assets/icons/android/app-icon.png"
+      adaptiveIcon:
+        foreground: "assets/icons/android/app-icon-foreground.png"
+        background: "assets/icons/android/app-icon-background.png"
+      ios:
+        bundleId: "it.billyscontrino.baseApp"
+        icon: "assets/icons/common/app-icon.png"

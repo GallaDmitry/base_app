@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "74104138295",
+    "project_id": "base-app-160df",
+    "storage_bucket": "base-app-160df.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:74104138295:android:a7e0b347c5450d8bdd6db2",
+        "android_client_info": {
+          "package_name": "it.billyscontrino.base_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJ57AHjWa8fUTIiz1ZXfxTdg7DNDMWnMM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:74104138295:android:d90017913ac845f3dd6db2",
+        "android_client_info": {
+          "package_name": "it.billyscontrino.base_app.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJ57AHjWa8fUTIiz1ZXfxTdg7DNDMWnMM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:74104138295:android:dc2b54db8fb59f44dd6db2",
+        "android_client_info": {
+          "package_name": "it.billyscontrino.base_app.stg"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJ57AHjWa8fUTIiz1ZXfxTdg7DNDMWnMM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

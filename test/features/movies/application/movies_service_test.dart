@@ -27,50 +27,47 @@ void main() {
   });
 
   group('MoviesService', () {
-    const queryParams = {'language': 'it-IT'};
     test('''Case1:
       When: getMovies is called with success and valid response with data
         ''', () async {
-      when(() => moviesRepository.getMovies(queryParams))
+      when(() => moviesRepository.getMovies())
           .thenAnswer((_) async => successfulMoviesResponse);
 
-      final result = await container.read(moviesServiceProvider).getMovies(
-            query: queryParams,
-          );
+      final result = await container.read(moviesServiceProvider).getMovies();
 
       expect(result, isA<List<Movie>>());
       expect(result.first.title, equals('Scream VI'));
 
       verify(
-        () => moviesRepository.getMovies(queryParams),
+        () => moviesRepository.getMovies(),
       ).called(1);
     });
 
     test(''' Case2:
       When: getMovies is called with success but empty results
     ''', () async {
-      when(() => moviesRepository.getMovies(any())).thenAnswer((_) async => {'results': []});
+      when(() => moviesRepository.getMovies()).thenAnswer((_) async => {'results': []});
 
       final result = await container.read(moviesServiceProvider).getMovies();
 
       expect(result, isEmpty);
-      verify(() => moviesRepository.getMovies(any())).called(1);
+      verify(() => moviesRepository.getMovies()).called(1);
     });
 
     test('''Case 3:
       When: getMovies is called and repository throws an exception
     ''', () async {
-      when(() => moviesRepository.getMovies(any())).thenThrow(Exception('Network error'));
+      when(() => moviesRepository.getMovies()).thenThrow(Exception('Network error'));
 
       expect(
         () async => container.read(moviesServiceProvider).getMovies(),
         throwsA(isA<Exception>()),
       );
-      verify(() => moviesRepository.getMovies(any())).called(1);
+      verify(() => moviesRepository.getMovies()).called(1);
     });
     test('''Case 4:
   When: getMovies is called and returns null''', () async {
-      when(() => moviesRepository.getMovies(any())).thenAnswer((_) async => null);
+      when(() => moviesRepository.getMovies()).thenAnswer((_) async => null);
 
       final result = await container.read(moviesServiceProvider).getMovies();
 

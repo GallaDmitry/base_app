@@ -8,7 +8,7 @@ part 'movies_repository.g.dart';
 class MoviesRepository extends BaseApiRepository {
   MoviesRepository(super.api);
 
-  Future<dynamic> getMovies(Map<String, dynamic>? query) async {
+  Future<dynamic> getMovies([Map<String, dynamic>? query]) async {
     final response = await api.get(Endpoints.trendingMovies, queryParameters: query);
     return response.data;
   }

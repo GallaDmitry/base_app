@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../shared_models/movie.dart';
-import '../../repository/movies_repository.dart';
+import '../../application/movies_service.dart';
 
 part 'movies_controller.g.dart';
 
@@ -10,25 +10,21 @@ class MoviesController extends _$MoviesController {
 
   @override
   FutureOr<List<Movie>> build() async {
-    return _fetchMovies(_defaultQuery);
+    return _getMovies(_defaultQuery);
   }
 
-  Future<List<Movie>> _fetchMovies(Map<String, dynamic> query) async {
-    final response = await ref.read(moviesRepositoryProvider).getMovies(query);
-    final List<Movie> movies = (response['results'] ?? [])
-        .map<Movie>((m) => Movie.fromJson(m))
-        .toList();
-    return movies;
+  Future<List<Movie>> _getMovies(Map<String, dynamic> query) async {
+    return ref.read(moviesServiceProvider).getMovies(query: query);
   }
 
-  Future<void> fetchMovies(Map<String, dynamic> query) async {
+  Future<void> getMovies(Map<String, dynamic> query) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
-      return await _fetchMovies(query);
+      return await _getMovies(query);
     });
   }
 
   Future<void> refresh() async {
-    await fetchMovies(_defaultQuery);
+    await getMovies(_defaultQuery);
   }
 }

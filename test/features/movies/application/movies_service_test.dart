@@ -30,8 +30,7 @@ void main() {
     test('''Case1:
       When: getMovies is called with success and valid response with data
         ''', () async {
-      when(() => moviesRepository.getMovies())
-          .thenAnswer((_) async => successfulMoviesResponse);
+      when(() => moviesRepository.getMovies()).thenAnswer((_) async => successfulMoviesResponse);
 
       final result = await container.read(moviesServiceProvider).getMovies();
 
@@ -72,6 +71,15 @@ void main() {
       final result = await container.read(moviesServiceProvider).getMovies();
 
       expect(result, isEmpty);
+    });
+    test('''Case 5:
+  When: getMovies is called and returns malformed data
+''', () async {
+      when(() => moviesRepository.getMovies()).thenAnswer((_) async => {'results': 'not_a_list'});
+      expect(
+        () async => container.read(moviesServiceProvider).getMovies(),
+        throwsA(isA<TypeError>()),
+      );
     });
   });
 }

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:base_app/features/movies/repository/movies_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../shared_models/movie.dart';
@@ -13,19 +15,21 @@ class MoviesService {
 
     return _parseMovies(response);
   }
-/*
-  Future<List<Movie>> searchMovies(String query) async {
-    final response = await ref.read(moviesRepositoryProvider).getMovies({
-      'language': 'it-IT',
-      'query': query,
-      'page': 1,
-    });
-    return _parseMovies(response);
-  }*/
 
   List<Movie> _parseMovies(dynamic response) {
-    final results = response?['results'] ?? [];
-    return results.map<Movie>((m) => Movie.fromJson(m)).toList();
+    final results = (response is Map ? response['results'] : null) as List<dynamic>?;
+    if (results == null) return [];
+    final movies = <Movie>[];
+    for (final item in results) {
+      if (item is Map<String, dynamic>) {
+        try {
+          movies.add(Movie.fromJson(item));
+        } catch (e) {
+          log('Parsing error for item: $e');
+        }
+      }
+    }
+    return movies;
   }
 }
 

@@ -24,7 +24,7 @@ class MoviesService {
   }*/
 
   List<Movie> _parseMovies(dynamic response) {
-    final results = response['results'] ?? [];
+    final results = response?['results'] ?? [];
     return results.map<Movie>((m) => Movie.fromJson(m)).toList();
   }
 }

@@ -1,3 +1,4 @@
+import 'package:base_app/features/movies/repository/movies_repository.dart';
 import 'package:base_app/features/shared_features/auth/application/login_service.dart';
 import 'package:base_app/features/shared_features/auth/presentation/controller/user_controller.dart';
 import 'package:base_app/features/shared_features/auth/repository/auth_repository.dart';
@@ -41,3 +42,6 @@ class MockUserRepository extends Mock implements UserRepository {}
 ///FIREBASE
 class MockFirebaseApp extends Mock implements FirebaseApp {}
 class MockFirebaseAnalytics extends Mock implements FirebaseAnalyticsClient {}
+
+///MOVIES
+class MockMoviesRepository extends Mock implements MoviesRepository {}

@@ -1,6 +1,8 @@
 class Endpoints {
   static const localHost = 'http://localhost:8000';
-  static const String baseUrl = localHost;
+  static const themoviedbUrl = 'https://api.themoviedb.org/3';
+  static const themoviedbImageUrl = 'https://image.tmdb.org/t/p/original';
+  static const String baseUrl = themoviedbUrl;
 
   /// Auth
   static const String login = '$baseUrl/api/login';
@@ -12,4 +14,7 @@ class Endpoints {
 
   /// User
   static const String user = '$baseUrl/api/user';
+
+  /// Movies
+  static const String trendingMovies = '$baseUrl/trending/movie/week';
 }

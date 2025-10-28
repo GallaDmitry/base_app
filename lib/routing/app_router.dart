@@ -1,5 +1,6 @@
 import 'package:base_app/features/app_screen.dart';
 import 'package:base_app/features/home/home_screen.dart';
+import 'package:base_app/features/movies/presentation/ui/movies_screen.dart';
 import 'package:base_app/features/shared_features/auth/presentation/controller/user_controller.dart';
 import 'package:base_app/features/shared_features/auth/presentation/ui/forgot_password_screen.dart';
 import 'package:base_app/features/shared_features/user_profile/presentation/ui/change_pwd_page.dart';
@@ -37,7 +38,7 @@ final goRouterProvider = Provider<GoRouter>(
   (ref) {
     final loggedUser = ref.watch(userControllerProvider);
     return GoRouter(
-      initialLocation: '/login',
+      initialLocation: '/home',
       debugLogDiagnostics: false,
       navigatorKey: _rootNavigatorKey,
       observers: [
@@ -45,7 +46,7 @@ final goRouterProvider = Provider<GoRouter>(
         LoggerNavigatorObserver(ref.read(analyticsFacadeProvider)),
       ],
       redirect: (context, state) {
-        if (loggedUser != null) {
+        /*if (loggedUser != null) {
           if (state.uri.path == '/login') {
             return '/home';
           }
@@ -59,7 +60,7 @@ final goRouterProvider = Provider<GoRouter>(
           if (state.uri.path.startsWith('/home')) {
             return '/login';
           }
-        }
+        }*/
         return null;
       },
       routes: [
@@ -94,7 +95,7 @@ final goRouterProvider = Provider<GoRouter>(
                   path: '/home',
                   name: RoutesName.home.name,
                   pageBuilder: (context, state) => const NoTransitionPage(
-                    child: HomeScreen(),
+                    child: MoviesScreen(),
                   ),
                 ),
               ],

@@ -1,7 +1,8 @@
+import 'package:base_app/env/env.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final tokenProvider = StateProvider<String?>((ref) => null);
+final tokenProvider = StateProvider<String?>((ref) => Env.theMovieDbApiKey);
 
 class TokenInterceptor implements Interceptor {
   final Ref ref;

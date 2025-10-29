@@ -1,5 +1,6 @@
 import 'package:base_app/features/movies/presentation/ui/components/movies_grid.dart';
 import 'package:base_app/features/movies/presentation/ui/components/movies_grid_skeleton.dart';
+import 'package:base_app/shared_widgets/empty_state_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -40,20 +41,27 @@ class MoviesScreen extends ConsumerWidget {
                       child: movies.isNotEmpty
                           ? MoviesGrid(movies: movies)
                           : Center(
-                            child: Container(
-                                child: AppTextBl('Nessun film trovato'),
-                              ),
+                            child: EmptyStateWidget(
+                              title: 'Nessun film trovato',
+                              icon: 'assets/icons/smiley-sad.svg',
+                              iconSize: 36,
+                            )
                           ),
                     ),
                     loading: () => MoviesGridSkeleton(),
-                    error: (error, stack) => Center(
-                      child: AsyncErrorWidget(
-                        error: '$error',
-                        onRetry: () {
-                          ref.read(moviesControllerProvider.notifier).refresh();
-                        },
-                      ),
-                    ),
+                    error: (error, stack) =>
+                        Center(
+                            child: EmptyStateWidget(
+                              title: 'Si è verificato un errore',
+                              text: 'Riprova più tardi.',
+                              icon: 'assets/icons/warning-circle.svg',
+                              iconSize: 36,
+                              buttonText: 'Riprova',
+                              onPressed: () {
+                                ref.read(moviesControllerProvider.notifier).refresh();
+                              },
+                            )
+                        ),
                   ),
                 ),
               ],

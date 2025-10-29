@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+//Secondo me per megliorare l'esperienza di gestione tutte le modelli
+// posso utilizzare le convertersioni auto-generate (es. Swagger)
 class Movie extends Equatable {
   final int id;
   final String? title;

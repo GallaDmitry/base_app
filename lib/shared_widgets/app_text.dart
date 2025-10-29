@@ -5,12 +5,14 @@ class AppTextAs extends StatelessWidget {
   final String text;
   final double? fontSize;
   final TextAlign? textAlign;
+  final Color? color;
 
   const AppTextAs(
       this.text, {
         super.key,
         this.fontSize,
         this.textAlign,
+        this.color,
       });
 
   @override
@@ -19,7 +21,7 @@ class AppTextAs extends StatelessWidget {
       text,
       textAlign: textAlign,
       style: context.textTheme.bodySmall!.copyWith(
-        color: context.themeColors.textAccent,
+        color: color ?? context.themeColors.textAccent,
         fontSize: fontSize,
       ),
     );

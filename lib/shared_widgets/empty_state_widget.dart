@@ -23,6 +23,7 @@ class EmptyStateWidget extends StatelessWidget {
       width: double.infinity,
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           if (icon != null)
             Container(
@@ -33,7 +34,9 @@ class EmptyStateWidget extends StatelessWidget {
                 height: iconSize ?? 154,
               ),
             ),
-          if (title != null) AppTextHm(title!),
+          if (title != null) AppTextHm(title!,
+              textAlign: TextAlign.center
+          ),
           if (text != null)
             Container(
                 margin: const EdgeInsets.only(top: 8),

@@ -11,7 +11,7 @@ part 'movie_details_repository.g.dart';
 class MovieDetailsRepository extends BaseApiRepository {
   MovieDetailsRepository(super.api);
 
-  Future<MovieDetails> getMovieDetails(int movieId) async {
+  Future<dynamic> getMovieDetails(int movieId) async {
     try {
       final response = await api.get('${Endpoints.movieDetails}/$movieId');
       return response.data;

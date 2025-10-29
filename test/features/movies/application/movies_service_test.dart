@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:base_app/features/movies/application/movies_service.dart';
 import 'package:base_app/features/movies/repository/movies_repository.dart';
-import 'package:base_app/shared_models/movie.dart';
+import 'package:base_app/features/movies/model/movie.dart';
 
 import '../../../fake_data.dart';
 import '../../../mocks.dart';

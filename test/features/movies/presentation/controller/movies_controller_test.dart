@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:base_app/features/movies/application/movies_service.dart';
 import 'package:base_app/features/movies/presentation/controller/movies_controller.dart';
 import 'package:base_app/features/movies/repository/movies_repository.dart';
-import 'package:base_app/shared_models/movie.dart';
+import 'package:base_app/features/movies/model/movie.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

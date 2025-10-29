@@ -2,7 +2,7 @@ import 'package:base_app/utils/extensions/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../../../shared_models/movie.dart';
+import '../../../model/movie.dart';
 import '../../../../../shared_widgets/app_network_image.dart';
 import '../../../../../shared_widgets/app_text.dart';
 import '../../../../../utils/constants.dart';

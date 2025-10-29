@@ -1,5 +1,5 @@
 import 'package:base_app/shared_models/app_user.dart';
-import 'package:base_app/shared_models/movie.dart';
+import 'package:base_app/features/movies/model/movie.dart';
 import 'package:dio/dio.dart';
 
 Response fakeResponse(Map<String, dynamic>? data) => Response(

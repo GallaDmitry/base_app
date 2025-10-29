@@ -17,7 +17,7 @@ class Movie extends Equatable {
     return Movie(
       id: json['id'],
       title: json['title'],
-      voteAverage: (json['vote_average'] as num).toDouble(),
+      voteAverage: (json['vote_average'] as num?)?.toDouble(),
       posterPath: json['poster_path'],
     );
   }

@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:base_app/features/movies/repository/movies_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../../../shared_models/movie.dart';
+import '../model/movie.dart';
 
 part 'movies_service.g.dart';
 

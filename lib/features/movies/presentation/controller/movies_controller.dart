@@ -1,5 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../../../shared_models/movie.dart';
+import '../../model/movie.dart';
 import '../../application/movies_service.dart';
 
 part 'movies_controller.g.dart';

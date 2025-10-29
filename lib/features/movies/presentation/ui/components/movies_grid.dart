@@ -1,5 +1,5 @@
 import 'package:base_app/features/movies/presentation/ui/components/movie_grid_item.dart';
-import 'package:base_app/shared_models/movie.dart';
+import 'package:base_app/features/movies/model/movie.dart';
 import 'package:flutter/material.dart';
 import '../../../../../utils/constants.dart';
 

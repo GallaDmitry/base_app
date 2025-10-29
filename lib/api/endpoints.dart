@@ -17,4 +17,5 @@ class Endpoints {
 
   /// Movies
   static const String trendingMovies = '$baseUrl/trending/movie/week';
+  static const String movieDetails = '$baseUrl/movie'; // Append /{movie_id}
 }

@@ -1,5 +1,6 @@
 import 'package:base_app/features/app_screen.dart';
 import 'package:base_app/features/home/home_screen.dart';
+import 'package:base_app/features/movie_details/presentation/ui/movie_details_screen.dart';
 import 'package:base_app/features/movies/presentation/ui/movies_screen.dart';
 import 'package:base_app/features/shared_features/auth/presentation/controller/user_controller.dart';
 import 'package:base_app/features/shared_features/auth/presentation/ui/forgot_password_screen.dart';
@@ -22,6 +23,7 @@ enum RoutesName {
   register,
   forgotPassword,
   home,
+  movieDetails,
   profile,
   userInfo,
   settings,
@@ -29,10 +31,8 @@ enum RoutesName {
 }
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
-final _shellNavigatorHomeKey =
-    GlobalKey<NavigatorState>(debugLabel: 'shellHome');
-final _shellNavigatorProfileKey =
-    GlobalKey<NavigatorState>(debugLabel: 'shellProfile');
+final _shellNavigatorHomeKey = GlobalKey<NavigatorState>(debugLabel: 'shellHome');
+final _shellNavigatorProfileKey = GlobalKey<NavigatorState>(debugLabel: 'shellProfile');
 
 final goRouterProvider = Provider<GoRouter>(
   (ref) {
@@ -92,12 +92,34 @@ final goRouterProvider = Provider<GoRouter>(
               navigatorKey: _shellNavigatorHomeKey,
               routes: [
                 GoRoute(
-                  path: '/home',
-                  name: RoutesName.home.name,
-                  pageBuilder: (context, state) => const NoTransitionPage(
-                    child: MoviesScreen(),
-                  ),
-                ),
+                    path: '/home',
+                    name: RoutesName.home.name,
+                    pageBuilder: (context, state) => const NoTransitionPage(
+                          child: MoviesScreen(),
+                        ),
+                    routes: [
+                      GoRoute(
+                        path: 'movie/:id',
+                        name: RoutesName.movieDetails.name,
+                        builder: (context, state) {
+                          final movieId = int.tryParse(
+                                state.pathParameters['id'] ?? '',
+                              );
+                          if (movieId != null) {
+                            return MovieDetailsScreen(id: movieId);
+                          } else {
+                            return Scaffold(
+                              appBar: AppBar(
+                                title: const Text('Error'),
+                              ),
+                              body: const Center(
+                                child: Text('Invalid movie ID'),
+                              ),
+                            );
+                          }
+                        },
+                      )
+                    ]),
               ],
             ),
             StatefulShellBranch(
@@ -113,8 +135,7 @@ final goRouterProvider = Provider<GoRouter>(
                       path: 'settings',
                       name: RoutesName.settings.name,
                       pageBuilder: (context, state) => CustomTransitionPage(
-                        transitionsBuilder: (context, animation, _, child) =>
-                            _slideInPage(
+                        transitionsBuilder: (context, animation, _, child) => _slideInPage(
                           child,
                           animation,
                           offset: const Offset(1, 0),
@@ -127,8 +148,7 @@ final goRouterProvider = Provider<GoRouter>(
                       path: 'change_pwd',
                       name: RoutesName.changePwd.name,
                       pageBuilder: (context, state) => CustomTransitionPage(
-                        transitionsBuilder: (context, animation, _, child) =>
-                            _slideInPage(
+                        transitionsBuilder: (context, animation, _, child) => _slideInPage(
                           child,
                           animation,
                           offset: const Offset(1, 0),
@@ -141,8 +161,7 @@ final goRouterProvider = Provider<GoRouter>(
                       path: 'user_info',
                       name: RoutesName.userInfo.name,
                       pageBuilder: (context, state) => CustomTransitionPage(
-                        transitionsBuilder: (context, animation, _, child) =>
-                            _slideInPage(
+                        transitionsBuilder: (context, animation, _, child) => _slideInPage(
                           child,
                           animation,
                           offset: const Offset(1, 0),

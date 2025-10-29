@@ -1,11 +1,9 @@
 import 'package:base_app/features/movies/presentation/controller/movies_controller.dart';
 import 'package:base_app/features/movies/presentation/ui/components/movie_grid_item.dart';
 import 'package:base_app/features/movies/presentation/ui/movies_screen.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 import '../../../../base_robot.dart';
 import '../../../../fake_data.dart';
 import '../../../../mocks.dart';

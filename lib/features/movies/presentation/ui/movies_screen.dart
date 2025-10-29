@@ -1,11 +1,9 @@
 import 'package:base_app/features/movies/presentation/ui/components/movies_grid.dart';
 import 'package:base_app/features/movies/presentation/ui/components/movies_grid_skeleton.dart';
 import 'package:base_app/shared_widgets/empty_state_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../shared_widgets/app_text.dart';
-import '../../../../shared_widgets/async_error_widget.dart';
 import '../../../../shared_widgets/search_field.dart';
 import '../../../../utils/constants.dart';
 import '../controller/movies_controller.dart';

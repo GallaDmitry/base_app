@@ -1,13 +1,9 @@
 import 'package:base_app/shared_widgets/app_chip.dart';
-import 'package:base_app/utils/extensions/build_context.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-
 import '../../../model/movie.dart';
 import '../../../../../shared_widgets/app_network_image.dart';
 import '../../../../../shared_widgets/app_text.dart';
 import '../../../../../utils/constants.dart';
-import '../../../../../utils/theme/colors.dart';
 
 class MovieGridItem extends StatelessWidget {
   const MovieGridItem({

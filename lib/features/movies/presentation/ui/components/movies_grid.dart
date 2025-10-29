@@ -22,7 +22,9 @@ class MoviesGrid extends StatelessWidget {
       ),
       itemBuilder: (_, index) {
         final movie = movies[index];
-        return MovieGridItem(movie: movie);
+        return MovieGridItem(
+          key: Key('movie_grid_item_${movie.id}'),
+            movie: movie);
       },
     );
   }

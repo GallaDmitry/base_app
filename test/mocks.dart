@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:base_app/features/movies/application/movies_service.dart';
+import 'package:base_app/features/movies/model/movie.dart';
+import 'package:base_app/features/movies/presentation/controller/movies_controller.dart';
 import 'package:base_app/features/movies/repository/movies_repository.dart';
 import 'package:base_app/features/shared_features/auth/application/login_service.dart';
 import 'package:base_app/features/shared_features/auth/presentation/controller/user_controller.dart';
@@ -47,3 +51,22 @@ class MockFirebaseAnalytics extends Mock implements FirebaseAnalyticsClient {}
 ///MOVIES
 class MockMoviesRepository extends Mock implements MoviesRepository {}
 class MockMoviesService extends Mock implements MoviesService {}
+class MockMoviesController extends AsyncNotifier<List<Movie>> with Mock implements MoviesController {
+
+  final FutureOr<List<Movie>> Function()? buildOverride;
+  final Future<void> Function()? buildRefreshOverride;
+
+  MockMoviesController({this.buildOverride, this.buildRefreshOverride});
+
+  @override
+  FutureOr<List<Movie>> build() async {
+    return buildOverride?.call() ?? mockedMovies;
+  }
+
+  @override
+  Future<void> refresh() async {
+    if (buildRefreshOverride != null) {
+      buildRefreshOverride!.call();
+    }
+  }
+}

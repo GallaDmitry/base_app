@@ -39,19 +39,25 @@ class MoviesScreen extends ConsumerWidget {
                     data: (movies) => RefreshIndicator(
                       onRefresh: () => ref.read(moviesControllerProvider.notifier).refresh(),
                       child: movies.isNotEmpty
-                          ? MoviesGrid(movies: movies)
+                          ? MoviesGrid(
+                        key: const Key('movies_grid'),
+                          movies: movies)
                           : Center(
                             child: EmptyStateWidget(
+                              key: const Key('movies_empty_state'),
                               title: 'Nessun film trovato',
                               icon: 'assets/icons/smiley-sad.svg',
                               iconSize: 36,
                             )
                           ),
                     ),
-                    loading: () => MoviesGridSkeleton(),
+                    loading: () => MoviesGridSkeleton(
+                      key: const Key('movies_grid_skeleton'),
+                    ),
                     error: (error, stack) =>
                         Center(
                             child: EmptyStateWidget(
+                              key: const Key('movies_error_state'),
                               title: 'Si è verificato un errore',
                               text: 'Riprova più tardi.',
                               icon: 'assets/icons/warning-circle.svg',

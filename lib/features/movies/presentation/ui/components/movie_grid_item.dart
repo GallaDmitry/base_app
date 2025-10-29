@@ -22,6 +22,7 @@ class MovieGridItem extends StatelessWidget {
         children: [
           Expanded(
             child: Container(
+              key: Key('movie_poster_${movie.id}'),
                 clipBehavior: Clip.hardEdge,
                 decoration:
                 BoxDecoration(borderRadius: BorderRadius.circular(8)),
@@ -29,6 +30,7 @@ class MovieGridItem extends StatelessWidget {
           ),
           gapH4,
           AppTextBs(
+            key: Key('movie_grid_item_title_${movie.id}'),
             movie.title ?? 'Unknown',
             maxLines: 1,
           )
@@ -36,6 +38,7 @@ class MovieGridItem extends StatelessWidget {
       ),
       if (movie.voteAverage != null)
         Positioned(
+          key: Key('movie_grid_item_average_vote_${movie.id}'),
           top: 8,
           right: 8,
           child: Container(

@@ -56,18 +56,33 @@ class TaskStatuses extends Table {
   List<String> get customConstraints => ['UNIQUE (app_id, task_id)'];
 }
 
+/// Favorite movies saved locally
+@DataClassName('FavoriteData')
+class Favorites extends Table {
+  IntColumn get id => integer()();
+  TextColumn get title => text().nullable()();
+  TextColumn get posterPath => text().nullable()();
+  RealColumn get voteAverage => real().nullable()();
+  TextColumn get overview => text().nullable()();
+  TextColumn get releaseDate => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 /// The database class declaring all the tables used in this project
 @DriftDatabase(tables: [
   Apps,
   Epics,
   Tasks,
   TaskStatuses,
+  Favorites,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(connect());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 }
 
 @Riverpod(keepAlive: true)

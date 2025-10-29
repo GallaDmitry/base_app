@@ -1,13 +1,16 @@
 import 'package:base_app/routing/app_router.dart';
 import 'package:base_app/shared_widgets/app_chip.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../movie_details/presentation/controller/movie_details_controller.dart';
 import '../../../model/movie.dart';
 import '../../../../../shared_widgets/app_network_image.dart';
 import '../../../../../shared_widgets/app_text.dart';
 import '../../../../../utils/constants.dart';
 
-class MovieGridItem extends StatelessWidget {
+class MovieGridItem extends ConsumerWidget {
   const MovieGridItem({
     super.key,
     required this.movie,
@@ -16,7 +19,8 @@ class MovieGridItem extends StatelessWidget {
   final Movie movie;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isFavorite = ref.watch(isFavoriteProvider(movie.id));
     return GestureDetector(
       onTap: () {
         context.pushNamed(RoutesName.movieDetails.name, pathParameters: {
@@ -50,7 +54,18 @@ class MovieGridItem extends StatelessWidget {
               child: AppChip(
                 text: movie.voteAverage!.toString(),
                 iconPath: 'assets/icons/star.svg',
-              ))
+              )),
+        if (isFavorite.value == true)
+          Positioned(
+            top: 8,
+            left: 8,
+            child: SvgPicture.asset(
+              'assets/icons/star-fill.svg',
+              width: 16,
+              height: 16,
+              colorFilter: ColorFilter.mode(Colors.yellow, BlendMode.srcIn),
+            ),
+          )
       ]),
     );
   }

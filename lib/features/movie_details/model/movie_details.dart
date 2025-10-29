@@ -7,6 +7,7 @@ class MovieDetails extends Equatable {
   final DateTime? releaseDate;
   final double? rating;
   final String? backdropPath;
+  final String? posterPath;
 
   const MovieDetails({
     required this.id,
@@ -15,6 +16,7 @@ class MovieDetails extends Equatable {
     this.releaseDate,
     this.rating,
     this.backdropPath,
+    this.posterPath,
   });
 
   factory MovieDetails.fromJson(Map<String, dynamic> json) {
@@ -27,6 +29,7 @@ class MovieDetails extends Equatable {
           : null,
       rating: (json['vote_average'] as num?)?.toDouble(),
       backdropPath: json['backdrop_path'] as String?,
+      posterPath: json['poster_path'] as String?,
     );
   }
 
@@ -38,9 +41,10 @@ class MovieDetails extends Equatable {
       'release_date': releaseDate?.toIso8601String(),
       'vote_average': rating,
       'backdrop_path': backdropPath,
+      'poster_path': posterPath,
     };
   }
 
   @override
-  List<Object?> get props => [id, title, overview, releaseDate, rating];
+  List<Object?> get props => [id, title, overview, releaseDate, rating, backdropPath, posterPath];
 }

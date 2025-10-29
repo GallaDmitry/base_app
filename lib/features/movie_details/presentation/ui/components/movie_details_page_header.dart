@@ -1,17 +1,23 @@
+import 'package:base_app/features/movie_details/presentation/controller/movie_details_controller.dart';
+import 'package:base_app/features/movies/model/movie.dart';
+import 'package:base_app/features/movies/presentation/controller/movies_controller.dart';
 import 'package:base_app/shared_widgets/app_icon.dart';
 import 'package:base_app/utils/constants.dart';
 import 'package:base_app/utils/extensions/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../shared_repository/local_db/favorites_dao.dart';
 import '../../../../../shared_widgets/app_network_image.dart';
 import '../../../model/movie_details.dart';
 
 class MovieDetailsPageHeader extends SliverPersistentHeaderDelegate {
-  final MovieDetails? movieDetails;
   final BuildContext context;
+  final WidgetRef ref;
+  final MovieDetails? movieDetails;
 
-  MovieDetailsPageHeader({required this.context, this.movieDetails});
+  MovieDetailsPageHeader({required this.ref, required this.context, this.movieDetails});
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
@@ -33,15 +39,7 @@ class MovieDetailsPageHeader extends SliverPersistentHeaderDelegate {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          SizedBox(
-            width: 64,
-            child: AppIcon(
-              iconName: 'arrow_left',
-              onTap: () {
-                context.pop();
-              },
-            ),
-          ),
+          backButton(context),
           Expanded(
             child: Text(
               movieDetails?.title ?? '',
@@ -49,11 +47,10 @@ class MovieDetailsPageHeader extends SliverPersistentHeaderDelegate {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          SizedBox(
-            width: 64,
-            child: AppIcon(iconName: 'star',
-              onTap: () {},
-            )
+          toggleFavoriteButton(
+            context,
+            ref,
+            movieDetails: movieDetails,
           ),
         ],
       ),
@@ -79,17 +76,8 @@ class MovieDetailsPageHeader extends SliverPersistentHeaderDelegate {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                AppIcon(iconName: 'arrow_left',
-                  color: Colors.white,
-                  onTap: () {
-                    context.pop();
-                  },
-                ),
-                AppIcon(
-                  color: Colors.white,
-                  iconName: 'star',
-                  onTap: () {},
-                ),
+                backButton(context, Colors.white),
+                toggleFavoriteButton(context, ref, movieDetails: movieDetails, color: Colors.white),
               ],
             ),
           ),
@@ -106,4 +94,38 @@ class MovieDetailsPageHeader extends SliverPersistentHeaderDelegate {
 
   @override
   bool shouldRebuild(SliverPersistentHeaderDelegate oldDelegate) => true;
+}
+
+Widget backButton(BuildContext context, [Color? color]) {
+  return SizedBox(
+    width: 64,
+    child: AppIcon(
+      iconName: 'arrow_left',
+      color: color,
+      onTap: () {
+        context.pop();
+      },
+    ),
+  );
+}
+
+Widget toggleFavoriteButton(BuildContext context, WidgetRef ref,
+    {Color? color, MovieDetails? movieDetails}) {
+  final asyncIsFav = ref.watch(isFavoriteProvider(movieDetails!.id));
+  return asyncIsFav.when(
+    data: (isFav) => SizedBox(
+      width: 64,
+      child: AppIcon(
+        iconName: isFav ? 'star-fill' : 'star',
+        color: color,
+        onTap: () {
+          ref
+              .read(movieDetailsControllerProvider(movieDetails.id).notifier)
+              .toggleFavorite(movieDetails);
+        },
+      ),
+    ),
+    loading: () => const SizedBox.shrink(),
+    error: (_, __) => const SizedBox.shrink(),
+  );
 }

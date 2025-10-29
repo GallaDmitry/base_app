@@ -4,10 +4,11 @@ import 'package:base_app/shared_widgets/app_text.dart';
 import 'package:base_app/utils/constants.dart';
 import 'package:base_app/utils/helpers/date_time_formatters.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'movie_details_page_header.dart';
 
-class MovieDetailsContent extends StatelessWidget {
+class MovieDetailsContent extends ConsumerWidget {
   final MovieDetails? movieDetails;
 
   const MovieDetailsContent({
@@ -16,13 +17,14 @@ class MovieDetailsContent extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return CustomScrollView(
       physics: BouncingScrollPhysics(),
       slivers: [
         SliverPersistentHeader(
           pinned: true,
           delegate: MovieDetailsPageHeader(
+            ref: ref,
             context: context,
             movieDetails: movieDetails,
           ),
